@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Business Model Canvas – IdeaForge</title>
+  <meta name="description" content="Use the interactive drag-and-drop Business Model Canvas builder to map out key partners, activities, value propositions, and financial structures for your startup idea."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+  <style>
+    .bmc-layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 120px 24px 60px;
+      position: relative;
+      z-index: 2;
+    }
+    .bmc-container {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+    }
+    .bmc-sidebar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      height: fit-content;
+    }
+    .bmc-pool {
+      border: 1px dashed var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      min-height: 150px;
+      background: rgba(255,255,255,0.01);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bmc-bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 1024px) {
+      .bmc-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      .bmc-bottom-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Idea<span class="logo-accent">Forge</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+        <li><a href="submit.html" class="nav-link">Submit Idea</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="forum.html" class="nav-link">Forum</a></li>
+        <li><a href="team.html" class="nav-link">Team Hub</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-ghost" style="font-size:0.82rem;padding:8px 14px">← Back to Dashboard</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="bmc-layout">
+    <div class="section-header" style="text-align:center; margin-bottom:40px;">
+      <div class="section-badge">🗂️ Business Tools</div>
+      <h1 class="section-title" style="margin-top:8px">Business Model <span class="gradient-text">Canvas</span></h1>
+      <p style="color:var(--text-secondary); max-width:620px; margin: 8px auto 0;">
+        Map out the 9 building blocks of your startup. Drag items from the template pool or create your own custom blocks to plan your business model.
+      </p>
+    </div>
+
+    <!-- Startup Selector -->
+    <div style="max-width: 400px; margin: 0 auto 32px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 12px;">
+      <label for="bmcStartupSelect" style="font-size: 0.9rem; font-weight: 600; color: var(--text-secondary);">Startup:</label>
+      <select id="bmcStartupSelect" class="sort-select" style="margin: 0; padding: 10px 16px;" onchange="loadStartupCanvas()">
+        <option value="edupath">EduPath AI (EdTech)</option>
+        <option value="healthbridge">HealthBridge (Healthcare)</option>
+        <option value="agritech">AgriTech AI (Agriculture)</option>
+        <option value="ecoride">EcoRide (Environment)</option>
+      </select>
+    </div>
+
+    <div class="bmc-container">
+      <!-- Sidebar - Draggable templates and additions -->
+      <aside class="bmc-sidebar">
+        <div>
+          <h4 style="font-family:var(--font-main); font-weight: 700; margin-bottom:8px;">➕ Create Custom Item</h4>
+          <input type="text" id="customItemText" class="form-input" placeholder="e.g. Target: K-12 students" style="padding: 10px; font-size:0.85rem; margin-bottom:10px;"/>
+          <button class="btn btn-primary" style="width: 100%; justify-content: center; padding: 10px; font-size:0.82rem;" onclick="createCustomItem()">Add Draggable Item</button>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border); margin: 8px 0;"/>
+
+        <div>
+          <h4 style="font-family:var(--font-main); font-weight: 700; margin-bottom:4px;">📦 Template Pool</h4>
+          <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:12px;">Drag items into the canvas grid.</p>
+          <div class="bmc-pool" id="bmcPool">
+            <div class="bmc-item" id="t_sub" draggable="true">Subscription Model</div>
+            <div class="bmc-item" id="t_aws" draggable="true">Cloud Infrastructure (AWS)</div>
+            <div class="bmc-item" id="t_seo" draggable="true">Organic SEO & Content</div>
+            <div class="bmc-item" id="t_univ" draggable="true">University Partnerships</div>
+            <div class="bmc-item" id="t_dev" draggable="true">Software Engineers</div>
+            <div class="bmc-item" id="t_pay" draggable="true">Secure Payment Gateway</div>
+            <div class="bmc-item" id="t_ref" draggable="true">Referral Program</div>
+          </div>
+        </div>
+
+        <button class="btn btn-outline" style="justify-content:center; padding:10px;" onclick="resetCanvasToDefault()">Reset Canvas</button>
+      </aside>
+
+      <!-- Main Canvas Grid -->
+      <main>
+        <div class="bmc-grid">
+          
+          <!-- Key Partners -->
+          <div class="bmc-cell bmc-key-partners" id="cell_partners">
+            <h4>🤝 Key Partners</h4>
+            <!-- Draggable items drop here -->
+          </div>
+
+          <!-- Key Activities -->
+          <div class="bmc-cell bmc-key-activities" id="cell_activities">
+            <h4>⚡ Key Activities</h4>
+            <!-- Draggable items drop here -->
+          </div>
+
+          <!-- Key Resources -->
+          <div class="bmc-cell bmc-key-resources" id="cell_resources">
+            <h4>💎 Key Resources</h4>
+            <!-- Draggable items drop here -->
+          </div>
+
+          <!-- Value Propositions -->
+          <div class="bmc-cell bmc-value-prop" id="cell_value">
+            <h4>💡 Value Propositions</h4>
+            <!-- Draggable items drop here -->
+          </div>
+
+          <!-- Customer Relationships -->
+          <div class="bmc-cell bmc-customer-rel" id="cell_relationships">
+            <h4>👥 Customer Relationships</h4>
+            <!-- Draggable items drop here -->
+          </div>
+
+          <!-- Channels -->
+          <div class="bmc-cell bmc-channels" id="cell_channels">
+            <h4>📣 Channels</h4>
+            <!-- Draggable items drop here -->
+          </div>
+
+          <!-- Customer Segments -->
+          <div class="bmc-cell bmc-customer-seg" id="cell_segments">
+            <h4>🎯 Customer Segments</h4>
+            <!-- Draggable items drop here -->
+          </div>
+
+        </div>
+
+        <!-- Bottom Cost & Revenue Sections -->
+        <div class="bmc-bottom-row">
+          <div class="bmc-cell" id="cell_costs">
+            <h4>💰 Cost Structure</h4>
+            <!-- Draggable items drop here -->
+          </div>
+          <div class="bmc-cell" id="cell_revenues">
+            <h4>💳 Revenue Streams</h4>
+            <!-- Draggable items drop here -->
+          </div>
+        </div>
+
+        <!-- Canvas Actions -->
+        <div style="display:flex; justify-content: flex-end; gap: 12px; margin-top:24px;">
+          <button class="btn btn-outline" onclick="showToast('Exporting Business Model Canvas as PDF...','info')">📥 Export Canvas</button>
+          <button class="btn btn-primary" onclick="saveCanvasState()">💾 Save Canvas State</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="justify-content:center">
+        <p>© 2026 IdeaForge – Startup Idea Validation Portal. BMC Builder.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    let customItemCounter = 0;
+
+    // Helper to create a custom draggable item
+    function createCustomItem() {
+      const input = document.getElementById('customItemText');
+      const text = input.value.trim();
+      if (!text) {
+        showToast('Please type some text first!', 'warning');
+        return;
+      }
+
+      customItemCounter++;
+      const id = `c_${customItemCounter}`;
+
+      const item = document.createElement('div');
+      item.className = 'bmc-item';
+      item.id = id;
+      item.draggable = true;
+      item.textContent = text;
+
+      // Attach drag events dynamically
+      item.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('text/plain', item.id);
+        item.style.opacity = '0.5';
+      });
+      item.addEventListener('dragend', () => { item.style.opacity = ''; });
+
+      document.getElementById('bmcPool').appendChild(item);
+      input.value = '';
+      showToast('Custom item added to pool!', 'success');
+    }
+
+    // Default templates for startups
+    const startupBMCDefaults = {
+      edupath: {
+        cell_partners: ["University Partnerships", "School Boards", "Content Creators"],
+        cell_activities: ["Curriculum AI design", "Model tuning", "Student assessment analytics"],
+        cell_resources: ["Software Engineers", "Pedagogical expertise", "GPU compute servers"],
+        cell_value: ["Personalized AI curriculum pathways", "Real-time student diagnostic reports"],
+        cell_relationships: ["Direct support", "Self-service academy boards", "Discord community groups"],
+        cell_channels: ["Organic SEO & Content", "Direct sales to institutes", "App Stores"],
+        cell_segments: ["K-12 students", "Self-guided college learners", "Coaching centers"],
+        cell_costs: ["Cloud Infrastructure (AWS)", "AI token API costs", "Development salaries"],
+        cell_revenues: ["Subscription Model", "Enterprise licensing deals"]
+      },
+      healthbridge: {
+        cell_partners: ["Tier-3 local clinics", "Corporate hospital mentors", "Asha workers network"],
+        cell_activities: ["Rural tele-consultation support", "Offline sync software updates", "Doctor verification onboarding"],
+        cell_resources: ["Certified medical specialists", "Offline communication sync system", "Customer care staff"],
+        cell_value: ["Instant tele-consultation with Tier-1 city specialists", "Local language communication dashboard"],
+        cell_relationships: ["Personal assisted registration", "Secure patient record history trust"],
+        cell_channels: ["Rural community kiosks", "Local medical camp pamphlets", "Asha worker referrals"],
+        cell_segments: ["Rural patients with chronic ailments", "Tier-3 families seeking specialist care"],
+        cell_costs: ["Doctor payout commission costs", "Offline sync server hosting", "Kiosk installation capital"],
+        cell_revenues: ["Per-consultation fee", "Pharmacy referral commission model"]
+      },
+      agritech: {
+        cell_partners: ["IoT hardware parts suppliers", "Agriculture universities", "Fertilizer cooperatives"],
+        cell_activities: ["Field sensor calibration", "Disease pattern analysis training", "Alert dispatch system maintenance"],
+        cell_resources: ["Proprietary disease neural net model", "IoT sensor fleet units", "Agronomy research team"],
+        cell_value: ["Predictive crop disease alerts to prevent yield losses", "Smart irrigation optimization metrics"],
+        cell_relationships: ["Annual field technician maintenance", "WhatsApp automated report feeds"],
+        cell_channels: ["Local dealer warehouses", "Farming community forums", "Government agri-extension hubs"],
+        cell_segments: ["Marginal field crop farmers", "Large farming estates", "Crop insurance adjusters"],
+        cell_costs: ["Hardware manufacturing assembly", "Database telemetry servers", "Logistical support overheads"],
+        cell_revenues: ["Annual subscription per acre", "One-time sensor hardware sale", "Insurance inspection dashboard premium"]
+      },
+      ecoride: {
+        cell_partners: ["Municipal parking operators", "EV battery charging stations", "City councils"],
+        cell_activities: ["App mapping optimizations", "EV vehicle redistribution logistics", "Battery charge scheduling"],
+        cell_resources: ["Geofenced EV vehicle fleet", "Mobile app navigation system", "Battery inventory yards"],
+        cell_value: ["Gamified carbon-neutral green city commutes", "Assured last-mile metro station pickup hubs"],
+        cell_relationships: ["In-app rewards loyalty", "24/7 ride safety assistance lines"],
+        cell_channels: ["App store ratings", "Physical QR codes on green EVs", "Word-of-mouth student discounts"],
+        cell_segments: ["Eco-conscious city commuters", "Daily metro commuters", "Urban student population"],
+        cell_costs: ["EV lease and wear maintenance", "Charge cycles electricity costs", "Map server location API costs"],
+        cell_revenues: ["Per-minute green ride fare", "Weekly pass subscription models", "Corporate green commute partnerships"]
+      }
+    };
+
+    // Load canvas based on dropdown selection
+    function loadStartupCanvas() {
+      const startupKey = document.getElementById('bmcStartupSelect').value;
+      const cached = localStorage.getItem(`bmc_${startupKey}`);
+      
+      // Clear all active canvas drops
+      const cells = document.querySelectorAll('.bmc-cell');
+      cells.forEach(cell => {
+        // Keep the h4 header, remove items
+        const h4 = cell.querySelector('h4');
+        cell.innerHTML = '';
+        if (h4) cell.appendChild(h4);
+      });
+
+      // Get configuration
+      let config = cached ? JSON.parse(cached) : startupBMCDefaults[startupKey];
+      if (!config) return;
+
+      Object.keys(config).forEach(cellId => {
+        const cellEl = document.getElementById(cellId);
+        if (!cellEl) return;
+
+        const itemsArray = config[cellId] || [];
+        itemsArray.forEach((itemText, index) => {
+          const itemEl = document.createElement('div');
+          itemEl.className = 'bmc-item';
+          itemEl.id = `item_${cellId}_${index}`;
+          itemEl.draggable = true;
+          itemEl.textContent = itemText;
+
+          // Drag events
+          itemEl.addEventListener('dragstart', e => {
+            e.dataTransfer.setData('text/plain', itemEl.id);
+            itemEl.style.opacity = '0.5';
+          });
+          itemEl.addEventListener('dragend', () => { itemEl.style.opacity = ''; });
+
+          cellEl.appendChild(itemEl);
+        });
+      });
+      showToast(`Loaded Business Model Canvas for selected startup!`, 'info');
+    }
+
+    // Save canvas configurations to localStorage
+    function saveCanvasState() {
+      const startupKey = document.getElementById('bmcStartupSelect').value;
+      const config = {};
+      
+      const cells = document.querySelectorAll('.bmc-cell');
+      cells.forEach(cell => {
+        const cellId = cell.id;
+        const items = cell.querySelectorAll('.bmc-item');
+        const itemsText = [];
+        items.forEach(it => itemsText.push(it.textContent));
+        config[cellId] = itemsText;
+      });
+
+      localStorage.setItem(`bmc_${startupKey}`, JSON.stringify(config));
+      showToast('Canvas state saved successfully to localStorage! 💾', 'success');
+    }
+
+    // Reset current startup canvas
+    function resetCanvasToDefault() {
+      const startupKey = document.getElementById('bmcStartupSelect').value;
+      localStorage.removeItem(`bmc_${startupKey}`);
+      loadStartupCanvas();
+      showToast('Reset current canvas back to defaults.', 'warning');
+    }
+
+    // Initialize drop handles for costs & revenues as well (they are outside main bmc-grid but are cells)
+    window.addEventListener('DOMContentLoaded', () => {
+      // Load selected startup canvas
+      loadStartupCanvas();
+
+      // Make costs & revenues cell drop work (main.js only binds to cells that exist on load, 
+      // but since they have class bmc-cell it should have bound them. Re-bind to be safe)
+      const costRevCells = [document.getElementById('cell_costs'), document.getElementById('cell_revenues')];
+      costRevCells.forEach(cell => {
+        if (!cell) return;
+        cell.addEventListener('dragover', e => { e.preventDefault(); cell.classList.add('drag-over'); });
+        cell.addEventListener('dragleave', () => cell.classList.remove('drag-over'));
+        cell.addEventListener('drop', e => {
+          e.preventDefault();
+          cell.classList.remove('drag-over');
+          const id = e.dataTransfer.getData('text/plain');
+          const item = document.getElementById(id);
+          if (item) cell.appendChild(item);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

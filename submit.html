@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Submit Your Idea – IdeaForge</title>
+  <meta name="description" content="Submit your startup idea to the IdeaForge community and get real validation, feedback, and a score from peers and experts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+</head>
+<body>
+  <div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo"><span class="logo-icon">⚡</span><span class="logo-text">Idea<span class="logo-accent">Forge</span></span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+        <li><a href="submit.html" class="nav-link active">Submit Idea</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="forum.html" class="nav-link">Forum</a></li>
+        <li><a href="team.html" class="nav-link">Team Hub</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="submit-page">
+    <div class="form-container">
+      <div class="form-header">
+        <div class="section-badge" style="display:inline-block;margin-bottom:16px">💡 New Submission</div>
+        <h1>Submit Your <span class="gradient-text">Startup Idea</span></h1>
+        <p>Share your concept with the community and get validated. Fill out the form carefully — more detail = better feedback.</p>
+      </div>
+
+      <!-- Steps Indicator -->
+      <div class="form-steps-indicator">
+        <div class="step-indicator active">
+          <div class="step-dot">1</div>
+          <span class="step-indicator-label">Basics</span>
+        </div>
+        <div class="step-indicator">
+          <div class="step-dot">2</div>
+          <span class="step-indicator-label">Details</span>
+        </div>
+        <div class="step-indicator">
+          <div class="step-dot">3</div>
+          <span class="step-indicator-label">Business</span>
+        </div>
+        <div class="step-indicator">
+          <div class="step-dot">4</div>
+          <span class="step-indicator-label">Team</span>
+        </div>
+        <div class="step-indicator">
+          <div class="step-dot">✓</div>
+          <span class="step-indicator-label">Review</span>
+        </div>
+      </div>
+
+      <form id="submitForm" action="#" method="POST">
+        <div class="form-card">
+
+          <!-- Step 1: Basics -->
+          <div class="form-step active" id="step1">
+            <div class="form-group">
+              <label for="startupName">Startup Name *</label>
+              <input type="text" id="startupName" name="startup_name" class="form-input" placeholder="e.g. EduPath AI" required/>
+            </div>
+            <div class="form-group">
+              <label>Industry Category *</label>
+              <div class="category-chips">
+                <button type="button" class="category-chip" data-cat="Education">📚 Education</button>
+                <button type="button" class="category-chip" data-cat="Healthcare">🏥 Healthcare</button>
+                <button type="button" class="category-chip" data-cat="Agriculture">🌾 Agriculture</button>
+                <button type="button" class="category-chip" data-cat="Finance">💰 Finance</button>
+                <button type="button" class="category-chip" data-cat="Environment">🌿 Environment</button>
+                <button type="button" class="category-chip" data-cat="Technology">💻 Technology</button>
+                <button type="button" class="category-chip" data-cat="Transportation">🚗 Transportation</button>
+                <button type="button" class="category-chip" data-cat="E-Commerce">🛒 E-Commerce</button>
+              </div>
+              <input type="hidden" id="category" name="category"/>
+            </div>
+            <div class="form-group">
+              <label for="tagline">One-Line Tagline *</label>
+              <input type="text" id="tagline" name="tagline" class="form-input" placeholder="A powerful one-liner that captures your idea's essence" required maxlength="100"/>
+              <div class="form-hint">Max 100 characters — make it memorable!</div>
+            </div>
+            <div class="form-nav">
+              <div></div>
+              <button type="button" class="btn btn-primary" data-next-step>Next: Idea Details →</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Details -->
+          <div class="form-step" id="step2">
+            <div class="form-group">
+              <label for="problemStatement">Problem Statement *</label>
+              <textarea id="problemStatement" name="problem_statement" class="form-textarea" placeholder="Describe the real-world problem your startup solves. Be specific about who faces it and how severe it is." required style="min-height:140px"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="solution">Proposed Solution *</label>
+              <textarea id="solution" name="solution" class="form-textarea" placeholder="How does your startup solve the problem? What's your unique approach?" required style="min-height:140px"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="targetAudience">Target Audience *</label>
+              <input type="text" id="targetAudience" name="target_audience" class="form-input" placeholder="e.g. College students aged 18–25 in Tier-2 cities" required/>
+            </div>
+            <div class="form-nav">
+              <button type="button" class="btn btn-ghost" data-prev-step>← Back</button>
+              <button type="button" class="btn btn-primary" data-next-step>Next: Business Model →</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Business -->
+          <div class="form-step" id="step3">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="revenueModel">Revenue Model *</label>
+                <select id="revenueModel" name="revenue_model" class="form-select" required>
+                  <option value="" disabled selected>Select model</option>
+                  <option>SaaS Subscription</option>
+                  <option>Freemium</option>
+                  <option>Marketplace Commission</option>
+                  <option>Advertising</option>
+                  <option>One-Time Payment</option>
+                  <option>Licensing</option>
+                  <option>Data Monetization</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="funding">Funding Requirement</label>
+                <select id="funding" name="funding_requirement" class="form-select">
+                  <option value="" disabled selected>Select range</option>
+                  <option>Bootstrapped (₹0)</option>
+                  <option>Under ₹5 Lakhs</option>
+                  <option>₹5L – ₹25L</option>
+                  <option>₹25L – ₹1 Crore</option>
+                  <option>₹1Cr – ₹5Cr</option>
+                  <option>₹5Cr+</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="competitors">Key Competitors</label>
+              <input type="text" id="competitors" name="competitors" class="form-input" placeholder="e.g. Coursera, Udemy, BYJU'S (comma-separated)"/>
+            </div>
+            <div class="form-group">
+              <label for="usp">Unique Value Proposition *</label>
+              <textarea id="usp" name="usp" class="form-textarea" placeholder="What makes your solution fundamentally better than existing alternatives?" required></textarea>
+            </div>
+            <div class="form-nav">
+              <button type="button" class="btn btn-ghost" data-prev-step>← Back</button>
+              <button type="button" class="btn btn-primary" data-next-step>Next: Team Needs →</button>
+            </div>
+          </div>
+
+          <!-- Step 4: Team -->
+          <div class="form-step" id="step4">
+            <div class="form-group">
+              <label>Skills Required in Your Team</label>
+              <div class="category-chips">
+                <button type="button" class="category-chip">⚛️ Frontend Dev</button>
+                <button type="button" class="category-chip">⚙️ Backend Dev</button>
+                <button type="button" class="category-chip">📱 Mobile Dev</button>
+                <button type="button" class="category-chip">🎨 UI/UX Designer</button>
+                <button type="button" class="category-chip">📣 Marketing</button>
+                <button type="button" class="category-chip">📊 Business Analyst</button>
+                <button type="button" class="category-chip">💡 AI/ML Engineer</button>
+                <button type="button" class="category-chip">💰 Finance/CA</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="teamSize">Current Team Size</label>
+              <select id="teamSize" name="team_size" class="form-select">
+                <option>Solo (Just me)</option>
+                <option>2 Members</option>
+                <option>3–5 Members</option>
+                <option>5+ Members</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="visibility">Idea Visibility</label>
+              <select id="visibility" name="visibility" class="form-select">
+                <option value="public">Public – Anyone can see and vote</option>
+                <option value="community">Community Only – Registered members</option>
+                <option value="private">Private – Invite only</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label style="display:flex;gap:10px;align-items:center;cursor:pointer">
+                <input type="checkbox" name="looking_for_team" style="width:18px;height:18px;accent-color:var(--primary)"/>
+                I am actively looking for co-founders and team members
+              </label>
+            </div>
+            <div class="form-nav">
+              <button type="button" class="btn btn-ghost" data-prev-step>← Back</button>
+              <button type="button" class="btn btn-primary" data-next-step>Review Submission →</button>
+            </div>
+          </div>
+
+          <!-- Step 5: Review & Submit -->
+          <div class="form-step" id="step5">
+            <div style="text-align:center;padding:20px 0 32px">
+              <div style="font-size:4rem;margin-bottom:16px;animation:logoPulse 2s ease-in-out infinite">🚀</div>
+              <h2 style="font-family:var(--font-main);font-weight:800;margin-bottom:8px">Ready to Launch!</h2>
+              <p style="color:var(--text-secondary)">Your idea is ready to be submitted to the IdeaForge community. Once submitted, members can vote, rate, and give feedback.</p>
+            </div>
+
+            <div style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.25);border-radius:var(--radius-md);padding:20px;margin-bottom:28px">
+              <h4 style="font-family:var(--font-main);margin-bottom:12px;color:var(--primary-light)">📋 What happens next:</h4>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:0.88rem;color:var(--text-secondary)">
+                <li>✅ Your idea goes live in the marketplace immediately</li>
+                <li>✅ Community members can vote, rate, and comment</li>
+                <li>✅ Your validation score starts calculating after 10+ votes</li>
+                <li>✅ You'll receive notifications for all interactions</li>
+                <li>✅ You can edit your submission anytime from the dashboard</li>
+              </ul>
+            </div>
+
+            <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:24px;font-size:0.88rem;color:var(--text-secondary)">
+              <input type="checkbox" id="termsCheck" required style="margin-top:2px;accent-color:var(--primary)"/>
+              <label for="termsCheck">I confirm this is my original idea. I agree to the <a href="#" style="color:var(--primary-light)">Terms of Use</a> and <a href="#" style="color:var(--primary-light)">Community Guidelines</a>.</label>
+            </div>
+
+            <div class="form-nav">
+              <button type="button" class="btn btn-ghost" data-prev-step>← Back</button>
+              <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                🚀 Submit My Idea
+              </button>
+            </div>
+          </div>
+
+        </div><!-- end form-card -->
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="justify-content:center">
+        <p>© 2026 IdeaForge – Startup Idea Validation Portal.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Category chip selection for categories
+    document.querySelectorAll('[data-cat]').forEach(chip => {
+      chip.addEventListener('click', function() {
+        document.querySelectorAll('[data-cat]').forEach(c => c.classList.remove('selected'));
+        this.classList.add('selected');
+        document.getElementById('category').value = this.getAttribute('data-cat');
+      });
+    });
+
+    // Form submit demo
+    document.getElementById('submitForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = '⏳ Submitting...';
+      btn.disabled = true;
+      setTimeout(() => {
+        showToast('🎉 Idea submitted successfully! Redirecting to dashboard...', 'success', 3000);
+        setTimeout(() => window.location.href = 'dashboard.html', 2000);
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

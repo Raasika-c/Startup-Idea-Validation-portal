@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IdeaForge – Startup Idea Validation Portal</title>
+  <meta name="description" content="A Community-Driven Platform for Validating, Improving, and Collaborating on Startup Ideas. Submit, validate, and grow your startup ideas with real community feedback." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- Particle Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Idea<span class="logo-accent">Forge</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+        <li><a href="submit.html" class="nav-link">Submit Idea</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="forum.html" class="nav-link">Forum</a></li>
+        <li><a href="team.html" class="nav-link">Team Hub</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost" id="btn-login">Login</a>
+        <a href="register.html" class="btn btn-primary" id="btn-register">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-container">
+      <div class="hero-badge animate-fade-up">
+        <span class="badge-dot"></span>
+        Community-Driven Validation Platform
+      </div>
+      <h1 class="hero-title animate-fade-up delay-1">
+        Turn Your <span class="gradient-text">Startup Idea</span><br/>Into a <span class="gradient-text-2">Validated Reality</span>
+      </h1>
+      <p class="hero-subtitle animate-fade-up delay-2">
+        Submit your startup ideas, gather real community feedback, analyze market demand,
+        build your team, and track validation scores — all in one powerful platform.
+      </p>
+      <div class="hero-actions animate-fade-up delay-3">
+        <a href="submit.html" class="btn btn-primary btn-lg">
+          <span>🚀</span> Submit Your Idea
+        </a>
+        <a href="marketplace.html" class="btn btn-outline btn-lg">
+          <span>🔭</span> Explore Ideas
+        </a>
+      </div>
+      <div class="hero-stats animate-fade-up delay-4">
+        <div class="stat-item">
+          <span class="stat-num" data-target="1240">0</span>+
+          <span class="stat-label">Ideas Submitted</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="8500">0</span>+
+          <span class="stat-label">Community Members</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="320">0</span>+
+          <span class="stat-label">Teams Formed</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="92">0</span>%
+          <span class="stat-label">Validation Accuracy</span>
+        </div>
+      </div>
+    </div>
+    <!-- Floating Cards -->
+    <div class="hero-cards">
+      <div class="floating-card card-1 animate-float">
+        <div class="card-icon">💡</div>
+        <div class="card-content">
+          <div class="card-title">EcoRide</div>
+          <div class="card-score">Score: <strong>89/100</strong></div>
+          <div class="score-bar"><div class="score-fill" style="width:89%"></div></div>
+        </div>
+      </div>
+      <div class="floating-card card-2 animate-float delay-float">
+        <div class="card-icon">🗳️</div>
+        <div class="card-content">
+          <div class="card-title">New Vote!</div>
+          <div class="card-sub">HealthBridge got 42 upvotes</div>
+        </div>
+      </div>
+      <div class="floating-card card-3 animate-float delay-float-2">
+        <div class="card-icon">👥</div>
+        <div class="card-content">
+          <div class="card-title">Team Request</div>
+          <div class="card-sub">3 devs joined AgriTech AI</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- Problem Statement Section -->
+  <section class="section problem-section" id="problem">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">The Problem</div>
+        <h2 class="section-title">Why Most Startups <span class="gradient-text">Fail</span></h2>
+        <p class="section-subtitle">90% of startups fail because they skip the most critical step — <strong>validation</strong></p>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-card animate-on-scroll">
+          <div class="problem-icon">❌</div>
+          <h3>No Market Validation</h3>
+          <p>Founders build products without validating customer demand or market fit first.</p>
+        </div>
+        <div class="problem-card animate-on-scroll delay-1">
+          <div class="problem-icon">🔇</div>
+          <h3>No Unbiased Feedback</h3>
+          <p>Getting honest, structured feedback from real potential users is nearly impossible.</p>
+        </div>
+        <div class="problem-card animate-on-scroll delay-2">
+          <div class="problem-icon">👤</div>
+          <h3>Solo Founders Struggle</h3>
+          <p>Finding co-founders and team members with complementary skills is a huge challenge.</p>
+        </div>
+        <div class="problem-card animate-on-scroll delay-3">
+          <div class="problem-icon">📊</div>
+          <h3>No Data-Driven Decisions</h3>
+          <p>Founders rely on gut feelings instead of analytics, surveys, and community signals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features / Modules Section -->
+  <section class="section features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Platform Modules</div>
+        <h2 class="section-title">Everything You Need to <span class="gradient-text">Validate</span> & <span class="gradient-text-2">Launch</span></h2>
+        <p class="section-subtitle">16 powerful modules built into a single, unified platform</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card animate-on-scroll" data-module="1">
+          <div class="feature-icon-wrap" style="--icon-color:#6366f1">🔐</div>
+          <h3>User Authentication</h3>
+          <p>Secure registration, role-based access control for Founders, Reviewers & Admins.</p>
+          <div class="feature-tags">
+            <span>Founder</span><span>Reviewer</span><span>Admin</span>
+          </div>
+        </div>
+        <div class="feature-card animate-on-scroll delay-1" data-module="2">
+          <div class="feature-icon-wrap" style="--icon-color:#8b5cf6">💡</div>
+          <h3>Idea Submission</h3>
+          <p>Submit detailed startup proposals across 8+ industry categories with full metadata.</p>
+          <div class="feature-tags">
+            <span>EdTech</span><span>HealthTech</span><span>FinTech</span>
+          </div>
+        </div>
+        <div class="feature-card animate-on-scroll delay-2" data-module="3">
+          <div class="feature-icon-wrap" style="--icon-color:#06b6d4">🛒</div>
+          <h3>Idea Marketplace</h3>
+          <p>Public repository with live search, AJAX filtering, and trending startup discovery.</p>
+          <div class="feature-tags">
+            <span>Live Search</span><span>AJAX</span><span>Trending</span>
+          </div>
+        </div>
+        <div class="feature-card animate-on-scroll" data-module="4">
+          <div class="feature-icon-wrap" style="--icon-color:#10b981">🗳️</div>
+          <h3>Voting & Rating</h3>
+          <p>Rate ideas on Innovation, Feasibility, Scalability & Market Demand — instant AJAX updates.</p>
+          <div class="feature-tags">
+            <span>Upvote</span><span>Ratings</span><span>No Refresh</span>
+          </div>
+        </div>
+        <div class="feature-card animate-on-scroll delay-1" data-module="5">
+          <div class="feature-icon-wrap" style="--icon-color:#f59e0b">💬</div>
+          <h3>Community Feedback</h3>
+          <p>Threaded comments, replies, and structured feedback across 5 key evaluation categories.</p>
+          <div class="feature-tags">
+            <span>Threads</span><span>Replies</span><span>Structured</span>
+          </div>
+        </div>
+        <div class="feature-card animate-on-scroll delay-2" data-module="6">
+          <div class="feature-icon-wrap" style="--icon-color:#ef4444">📋</div>
+          <h3>Market Surveys</h3>
+          <p>Create & distribute surveys with multiple question types. Visualize responses instantly.</p>
+          <div class="feature-tags">
+            <span>Builder</span><span>Analytics</span><span>Charts</span>
+          </div>
+        </div>
+        <div class="feature-card animate-on-scroll" data-module="7">
+          <div class="feature-icon-wrap" style="--icon-color:#3b82f6">🗂️</div>
+          <h3>Business Model Canvas</h3>
+          <p>Drag-and-drop interactive canvas builder with all 9 BMC sections for structured planning.</p>
+          <div class="feature-tags">
+            <span>Drag & Drop</span><span>BMC</span><span>Interactive</span>
+          </div>
+        </div>
+        <div class="feature-card animate-on-scroll delay-1" data-module="8">
+          <div class="feature-icon-wrap" style="--icon-color:#ec4899">⚖️</div>
+          <h3>SWOT Analysis</h3>
+          <p>Structured business analysis module for Strengths, Weaknesses, Opportunities & Threats.</p>
+          <div class="feature-tags">
+            <span>Strengths</span><span>Opportunities</span><span>Threats</span>
+          </div>
+        </div>
+        <div class="feature-card animate-on-scroll delay-2" data-module="9">
+          <div class="feature-icon-wrap" style="--icon-color:#14b8a6">🔍</div>
+          <h3>Competitor Analysis</h3>
+          <p>Visual comparison dashboards to analyze market position, features, and pricing.</p>
+          <div class="feature-tags">
+            <span>Visual</span><span>Comparison</span><span>Market</span>
+          </div>
+        </div>
+        <div class="feature-card animate-on-scroll" data-module="10">
+          <div class="feature-icon-wrap" style="--icon-color:#f97316">👥</div>
+          <h3>Team Recruitment</h3>
+          <p>Post team requests, accept/reject applications for Dev, Design, Marketing & more roles.</p>
+          <div class="feature-tags">
+            <span>Roles</span><span>Applications</span><span>Management</span>
+          </div>
+        </div>
+        <div class="feature-card animate-on-scroll delay-1" data-module="11">
+          <div class="feature-icon-wrap" style="--icon-color:#a855f7">🏆</div>
+          <h3>Validation Score Engine</h3>
+          <p>Automated score (0–100) based on votes, ratings, surveys, feedback, and team interest.</p>
+          <div class="feature-tags">
+            <span>Auto-Score</span><span>Weighted</span><span>Insights</span>
+          </div>
+        </div>
+        <div class="feature-card animate-on-scroll delay-2" data-module="12">
+          <div class="feature-icon-wrap" style="--icon-color:#0ea5e9">📊</div>
+          <h3>Analytics Dashboard</h3>
+          <p>Real-time founder & admin dashboards with views, votes, ratings, and engagement metrics.</p>
+          <div class="feature-tags">
+            <span>Real-time</span><span>Charts</span><span>KPIs</span>
+          </div>
+        </div>
+        <div class="feature-card animate-on-scroll" data-module="13">
+          <div class="feature-icon-wrap" style="--icon-color:#22c55e">🔔</div>
+          <h3>Notifications & Alerts</h3>
+          <p>Live notifications for votes, comments, team requests, and survey completions.</p>
+          <div class="feature-tags">
+            <span>Real-time</span><span>Alerts</span><span>Inbox</span>
+          </div>
+        </div>
+        <div class="feature-card animate-on-scroll delay-1" data-module="14">
+          <div class="feature-icon-wrap" style="--icon-color:#eab308">🗣️</div>
+          <h3>Discussion Forum</h3>
+          <p>Community-driven forum with posts, replies, and discussions on startup topics.</p>
+          <div class="feature-tags">
+            <span>Posts</span><span>Threads</span><span>Community</span>
+          </div>
+        </div>
+        <div class="feature-card animate-on-scroll delay-2" data-module="15">
+          <div class="feature-icon-wrap" style="--icon-color:#f43f5e">🔖</div>
+          <h3>Bookmarks & Wishlist</h3>
+          <p>Save favorite startup ideas locally with personal collection management via localStorage.</p>
+          <div class="feature-tags">
+            <span>Favorites</span><span>Local Storage</span><span>Quick Access</span>
+          </div>
+        </div>
+        <div class="feature-card animate-on-scroll" data-module="16">
+          <div class="feature-icon-wrap" style="--icon-color:#7c3aed">📥</div>
+          <h3>Reports & Export</h3>
+          <p>Generate PDF reports, startup summaries, and survey result exports for evaluation.</p>
+          <div class="feature-tags">
+            <span>PDF</span><span>Export</span><span>Reports</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section how-section" id="how">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">How It Works</div>
+        <h2 class="section-title">From <span class="gradient-text">Idea</span> to <span class="gradient-text-2">Validation</span></h2>
+        <p class="section-subtitle">A structured 5-step journey to validate your startup concept</p>
+      </div>
+      <div class="steps-container">
+        <div class="step animate-on-scroll">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>Submit Your Idea</h3>
+            <p>Fill out a detailed submission form with your startup name, problem statement, solution, target audience, revenue model, and required skills.</p>
+          </div>
+          <div class="step-icon">📝</div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step animate-on-scroll delay-1">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>Get Community Feedback</h3>
+            <p>The community votes, rates, and leaves structured feedback across key dimensions like innovation, feasibility, and market demand.</p>
+          </div>
+          <div class="step-icon">🌐</div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step animate-on-scroll delay-2">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>Run Market Surveys</h3>
+            <p>Create targeted surveys to validate customer demand assumptions. Collect and visualize real responses from potential users.</p>
+          </div>
+          <div class="step-icon">📊</div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step animate-on-scroll delay-3">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>Build Your Team</h3>
+            <p>Post team requests to recruit developers, designers, marketers, and analysts passionate about your startup vision.</p>
+          </div>
+          <div class="step-icon">👥</div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step animate-on-scroll delay-4">
+          <div class="step-num">05</div>
+          <div class="step-content">
+            <h3>View Validation Score</h3>
+            <p>The engine computes your overall validation score (0–100). If it's above 80, you're ready to pitch to investors and build!</p>
+          </div>
+          <div class="step-icon">🏆</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Ideas Preview -->
+  <section class="section trending-section" id="trending">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">🔥 Trending Now</div>
+        <h2 class="section-title">Top Validated <span class="gradient-text">Startup Ideas</span></h2>
+        <p class="section-subtitle">Community's highest-rated startup concepts this week</p>
+      </div>
+      <div class="trending-grid">
+        <div class="idea-card animate-on-scroll">
+          <div class="idea-header">
+            <div class="idea-badge edtech">EdTech</div>
+            <div class="idea-score-badge">89/100</div>
+          </div>
+          <h3 class="idea-title">EduPath AI</h3>
+          <p class="idea-desc">Personalized learning pathways powered by AI that adapts to each student's unique pace and learning style.</p>
+          <div class="idea-meta">
+            <span>👍 342</span>
+            <span>💬 87</span>
+            <span>👥 12 team</span>
+          </div>
+          <div class="idea-ratings">
+            <div class="rating-row"><span>Innovation</span><div class="rating-bar"><div style="width:94%"></div></div><span>9.4</span></div>
+            <div class="rating-row"><span>Feasibility</span><div class="rating-bar"><div style="width:85%"></div></div><span>8.5</span></div>
+            <div class="rating-row"><span>Market Demand</span><div class="rating-bar"><div style="width:90%"></div></div><span>9.0</span></div>
+          </div>
+          <a href="marketplace.html" class="idea-cta">View Details →</a>
+        </div>
+        <div class="idea-card animate-on-scroll delay-1">
+          <div class="idea-header">
+            <div class="idea-badge healthcare">Healthcare</div>
+            <div class="idea-score-badge">85/100</div>
+          </div>
+          <h3 class="idea-title">HealthBridge</h3>
+          <p class="idea-desc">Connecting rural patients with urban specialists via a telemedicine platform with offline capability and local language support.</p>
+          <div class="idea-meta">
+            <span>👍 289</span>
+            <span>💬 64</span>
+            <span>👥 8 team</span>
+          </div>
+          <div class="idea-ratings">
+            <div class="rating-row"><span>Innovation</span><div class="rating-bar"><div style="width:88%"></div></div><span>8.8</span></div>
+            <div class="rating-row"><span>Feasibility</span><div class="rating-bar"><div style="width:82%"></div></div><span>8.2</span></div>
+            <div class="rating-row"><span>Market Demand</span><div class="rating-bar"><div style="width:95%"></div></div><span>9.5</span></div>
+          </div>
+          <a href="marketplace.html" class="idea-cta">View Details →</a>
+        </div>
+        <div class="idea-card animate-on-scroll delay-2">
+          <div class="idea-header">
+            <div class="idea-badge agri">Agriculture</div>
+            <div class="idea-score-badge">82/100</div>
+          </div>
+          <h3 class="idea-title">AgriTech AI</h3>
+          <p class="idea-desc">Smart crop monitoring using IoT sensors and AI to predict diseases, optimize irrigation, and maximize yield for small farmers.</p>
+          <div class="idea-meta">
+            <span>👍 211</span>
+            <span>💬 53</span>
+            <span>👥 6 team</span>
+          </div>
+          <div class="idea-ratings">
+            <div class="rating-row"><span>Innovation</span><div class="rating-bar"><div style="width:90%"></div></div><span>9.0</span></div>
+            <div class="rating-row"><span>Feasibility</span><div class="rating-bar"><div style="width:76%"></div></div><span>7.6</span></div>
+            <div class="rating-row"><span>Market Demand</span><div class="rating-bar"><div style="width:88%"></div></div><span>8.8</span></div>
+          </div>
+          <a href="marketplace.html" class="idea-cta">View Details →</a>
+        </div>
+      </div>
+      <div class="trending-cta animate-on-scroll">
+        <a href="marketplace.html" class="btn btn-primary btn-lg">Explore All Ideas 🚀</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- User Roles Section -->
+  <section class="section roles-section" id="roles">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">User Roles</div>
+        <h2 class="section-title">Who is IdeaForge <span class="gradient-text">For?</span></h2>
+        <p class="section-subtitle">A platform built for the entire startup ecosystem</p>
+      </div>
+      <div class="roles-grid">
+        <div class="role-card animate-on-scroll founder">
+          <div class="role-icon">🚀</div>
+          <h3>Startup Founders</h3>
+          <p>Submit ideas, create surveys, build business model canvases, recruit teams, and track validation scores.</p>
+          <ul class="role-abilities">
+            <li>✓ Submit & manage startup ideas</li>
+            <li>✓ Create market surveys</li>
+            <li>✓ Build Business Model Canvas</li>
+            <li>✓ Recruit team members</li>
+            <li>✓ View analytics dashboard</li>
+          </ul>
+          <a href="register.html?role=founder" class="btn btn-primary">Join as Founder</a>
+        </div>
+        <div class="role-card animate-on-scroll delay-1 reviewer">
+          <div class="role-icon">🔍</div>
+          <h3>Reviewers</h3>
+          <p>Evaluate startup ideas, vote, comment, and participate in surveys to help founders make data-driven decisions.</p>
+          <ul class="role-abilities">
+            <li>✓ Vote & rate startup ideas</li>
+            <li>✓ Leave structured feedback</li>
+            <li>✓ Participate in surveys</li>
+            <li>✓ Join startup teams</li>
+            <li>✓ Engage in forum discussions</li>
+          </ul>
+          <a href="register.html?role=reviewer" class="btn btn-outline">Join as Reviewer</a>
+        </div>
+        <div class="role-card animate-on-scroll delay-2 collab">
+          <div class="role-icon">🤝</div>
+          <h3>Collaborators</h3>
+          <p>Browse startups seeking team members and apply for roles matching your skills and interests.</p>
+          <ul class="role-abilities">
+            <li>✓ Browse team opportunities</li>
+            <li>✓ Apply for startup roles</li>
+            <li>✓ Showcase your skills</li>
+            <li>✓ Contribute to projects</li>
+            <li>✓ Network with founders</li>
+          </ul>
+          <a href="register.html?role=collaborator" class="btn btn-outline">Join as Collaborator</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack Section -->
+  <section class="section tech-section" id="tech">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Tech Stack</div>
+        <h2 class="section-title">Built With <span class="gradient-text">Modern</span> Technologies</h2>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-item animate-on-scroll">
+          <div class="tech-icon html">HTML5</div>
+          <span>Structure & Semantics</span>
+        </div>
+        <div class="tech-item animate-on-scroll delay-1">
+          <div class="tech-icon css">CSS3</div>
+          <span>Styling & Animations</span>
+        </div>
+        <div class="tech-item animate-on-scroll delay-2">
+          <div class="tech-icon js">JS</div>
+          <span>Frontend Logic</span>
+        </div>
+        <div class="tech-item animate-on-scroll">
+          <div class="tech-icon jquery">jQuery</div>
+          <span>DOM & AJAX</span>
+        </div>
+        <div class="tech-item animate-on-scroll delay-1">
+          <div class="tech-icon php">PHP</div>
+          <span>Backend Server</span>
+        </div>
+        <div class="tech-item animate-on-scroll delay-2">
+          <div class="tech-icon mysql">MySQL</div>
+          <span>Database Layer</span>
+        </div>
+        <div class="tech-item animate-on-scroll">
+          <div class="tech-icon ajax">AJAX</div>
+          <span>Async Communication</span>
+        </div>
+        <div class="tech-item animate-on-scroll delay-1">
+          <div class="tech-icon local">LocalStorage</div>
+          <span>Client Storage</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section cta-section" id="cta">
+    <div class="container">
+      <div class="cta-card animate-on-scroll">
+        <div class="cta-glow"></div>
+        <h2>Ready to Validate Your <span class="gradient-text">Next Big Idea?</span></h2>
+        <p>Join thousands of entrepreneurs, students, and innovators already on the platform. Start your validation journey today — it's free!</p>
+        <div class="cta-actions">
+          <a href="register.html" class="btn btn-white btn-lg">🚀 Start Free — No Credit Card</a>
+          <a href="marketplace.html" class="btn btn-outline-white btn-lg">Explore the Platform</a>
+        </div>
+        <div class="cta-trust">
+          <span>✅ Free to join</span>
+          <span>✅ No spam</span>
+          <span>✅ Community-driven</span>
+          <span>✅ Built for students & founders</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <span class="logo-icon">⚡</span>
+            <span class="logo-text">Idea<span class="logo-accent">Forge</span></span>
+          </a>
+          <p>A Community-Driven Platform for Validating, Improving, and Collaborating on Startup Ideas.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+            <a href="#" class="social-btn" aria-label="GitHub">GH</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="marketplace.html">Idea Marketplace</a></li>
+            <li><a href="submit.html">Submit Idea</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="forum.html">Community Forum</a></li>
+            <li><a href="team.html">Team Hub</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Features</h4>
+          <ul>
+            <li><a href="#">Voting & Ratings</a></li>
+            <li><a href="#">Market Surveys</a></li>
+            <li><a href="#">BMC Builder</a></li>
+            <li><a href="#">SWOT Analysis</a></li>
+            <li><a href="#">Competitor Analysis</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">How It Works</a></li>
+            <li><a href="#">About the Project</a></li>
+            <li><a href="#">Tech Stack</a></li>
+            <li><a href="#">API Docs</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 IdeaForge – Startup Idea Validation Portal. Built with ❤️ for aspiring entrepreneurs.</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

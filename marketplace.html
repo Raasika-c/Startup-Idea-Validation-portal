@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Idea Marketplace – IdeaForge</title>
+  <meta name="description" content="Browse, search, and discover the most innovative startup ideas validated by our community. Filter by category, sort by score, and find your next venture." />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="particles-canvas"></canvas>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Idea<span class="logo-accent">Forge</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="marketplace.html" class="nav-link active">Marketplace</a></li>
+        <li><a href="submit.html" class="nav-link">Submit Idea</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="forum.html" class="nav-link">Forum</a></li>
+        <li><a href="team.html" class="nav-link">Team Hub</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="section-badge">🛒 Idea Marketplace</div>
+    <h1 class="section-title" style="margin-bottom:12px">Discover <span class="gradient-text">Validated</span> Startup Ideas</h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:560px;margin:0 auto 28px">Browse community-rated startup concepts. Vote, comment, bookmark, and join teams.</p>
+    <div class="search-bar-wrapper">
+      <input type="text" class="search-input" placeholder="🔍  Search startup ideas, categories, or founders..." id="searchInput"/>
+      <button class="search-btn">⟶</button>
+    </div>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <div class="filter-container">
+      <span class="filter-label">Filter:</span>
+      <div class="filter-pills">
+        <button class="filter-pill active" data-cat="all">All</button>
+        <button class="filter-pill" data-cat="Education">EdTech</button>
+        <button class="filter-pill" data-cat="Healthcare">HealthTech</button>
+        <button class="filter-pill" data-cat="Finance">FinTech</button>
+        <button class="filter-pill" data-cat="Agriculture">AgriTech</button>
+        <button class="filter-pill" data-cat="Environment">GreenTech</button>
+        <button class="filter-pill" data-cat="Technology">Tech</button>
+        <button class="filter-pill" data-cat="E-Commerce">E-Commerce</button>
+      </div>
+      <select class="sort-select" id="sortSelect">
+        <option value="score">Sort: Highest Score</option>
+        <option value="votes">Most Votes</option>
+        <option value="recent">Most Recent</option>
+        <option value="comments">Most Comments</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Ideas Grid -->
+  <section class="ideas-section">
+    <div class="container">
+      <div class="ideas-grid" id="ideasGrid">
+
+        <!-- Idea Card 1 -->
+        <div class="idea-card-full animate-on-scroll" data-category="Education">
+          <div class="idea-header">
+            <div class="idea-badge edtech">EdTech</div>
+            <div class="idea-score-badge">89/100</div>
+          </div>
+          <h3 class="idea-title">EduPath AI</h3>
+          <p class="idea-desc">Personalized learning pathways powered by AI that adapts to each student's unique learning pace, style, and knowledge gaps in real-time.</p>
+          <div class="idea-ratings">
+            <div class="rating-row"><span>Innovation</span><div class="rating-bar"><div style="width:94%"></div></div><span>9.4</span></div>
+            <div class="rating-row"><span>Feasibility</span><div class="rating-bar"><div style="width:85%"></div></div><span>8.5</span></div>
+            <div class="rating-row"><span>Market Demand</span><div class="rating-bar"><div style="width:90%"></div></div><span>9.0</span></div>
+          </div>
+          <div class="idea-meta">
+            <span>👁️ 2,340 views</span>
+            <span>💬 87 comments</span>
+            <span>👥 12 team members</span>
+          </div>
+          <div class="actions">
+            <button class="vote-btn upvote" onclick="handleVote('edupath','up',this.querySelector('span'))">👍 <span>342</span></button>
+            <button class="vote-btn downvote" onclick="handleVote('edupath','down',this.querySelector('span'))">👎 <span>18</span></button>
+            <a href="#" class="btn btn-ghost" style="font-size:0.82rem;padding:8px 14px">View Details</a>
+            <button class="bookmark-btn" onclick="toggleBookmark('edupath',this)">🔖</button>
+          </div>
+        </div>
+
+        <!-- Idea Card 2 -->
+        <div class="idea-card-full animate-on-scroll delay-1" data-category="Healthcare">
+          <div class="idea-header">
+            <div class="idea-badge healthcare">Healthcare</div>
+            <div class="idea-score-badge">85/100</div>
+          </div>
+          <h3 class="idea-title">HealthBridge</h3>
+          <p class="idea-desc">Connecting rural patients with urban specialists via a telemedicine platform with offline-first design and multi-language support for Tier-3 cities.</p>
+          <div class="idea-ratings">
+            <div class="rating-row"><span>Innovation</span><div class="rating-bar"><div style="width:88%"></div></div><span>8.8</span></div>
+            <div class="rating-row"><span>Feasibility</span><div class="rating-bar"><div style="width:82%"></div></div><span>8.2</span></div>
+            <div class="rating-row"><span>Market Demand</span><div class="rating-bar"><div style="width:95%"></div></div><span>9.5</span></div>
+          </div>
+          <div class="idea-meta">
+            <span>👁️ 1,890 views</span>
+            <span>💬 64 comments</span>
+            <span>👥 8 team members</span>
+          </div>
+          <div class="actions">
+            <button class="vote-btn upvote" onclick="handleVote('healthbridge','up',this.querySelector('span'))">👍 <span>289</span></button>
+            <button class="vote-btn downvote" onclick="handleVote('healthbridge','down',this.querySelector('span'))">👎 <span>12</span></button>
+            <a href="#" class="btn btn-ghost" style="font-size:0.82rem;padding:8px 14px">View Details</a>
+            <button class="bookmark-btn" onclick="toggleBookmark('healthbridge',this)">🔖</button>
+          </div>
+        </div>
+
+        <!-- Idea Card 3 -->
+        <div class="idea-card-full animate-on-scroll delay-2" data-category="Agriculture">
+          <div class="idea-header">
+            <div class="idea-badge agri">Agriculture</div>
+            <div class="idea-score-badge">82/100</div>
+          </div>
+          <h3 class="idea-title">AgriTech AI</h3>
+          <p class="idea-desc">Smart crop monitoring using IoT sensors and AI to predict diseases, optimize irrigation, and maximize yield for small and marginal farmers.</p>
+          <div class="idea-ratings">
+            <div class="rating-row"><span>Innovation</span><div class="rating-bar"><div style="width:90%"></div></div><span>9.0</span></div>
+            <div class="rating-row"><span>Feasibility</span><div class="rating-bar"><div style="width:76%"></div></div><span>7.6</span></div>
+            <div class="rating-row"><span>Market Demand</span><div class="rating-bar"><div style="width:88%"></div></div><span>8.8</span></div>
+          </div>
+          <div class="idea-meta">
+            <span>👁️ 1,540 views</span>
+            <span>💬 53 comments</span>
+            <span>👥 6 team members</span>
+          </div>
+          <div class="actions">
+            <button class="vote-btn upvote" onclick="handleVote('agritech','up',this.querySelector('span'))">👍 <span>211</span></button>
+            <button class="vote-btn downvote" onclick="handleVote('agritech','down',this.querySelector('span'))">👎 <span>9</span></button>
+            <a href="#" class="btn btn-ghost" style="font-size:0.82rem;padding:8px 14px">View Details</a>
+            <button class="bookmark-btn" onclick="toggleBookmark('agritech',this)">🔖</button>
+          </div>
+        </div>
+
+        <!-- Idea Card 4 -->
+        <div class="idea-card-full animate-on-scroll" data-category="Finance">
+          <div class="idea-header">
+            <div class="idea-badge" style="background:rgba(99,102,241,0.2);color:#818cf8">FinTech</div>
+            <div class="idea-score-badge">78/100</div>
+          </div>
+          <h3 class="idea-title">MicroLend</h3>
+          <p class="idea-desc">P2P micro-lending platform empowering small businesses and gig workers to access instant micro-loans using alternative credit scoring based on transaction patterns.</p>
+          <div class="idea-ratings">
+            <div class="rating-row"><span>Innovation</span><div class="rating-bar"><div style="width:82%"></div></div><span>8.2</span></div>
+            <div class="rating-row"><span>Feasibility</span><div class="rating-bar"><div style="width:74%"></div></div><span>7.4</span></div>
+            <div class="rating-row"><span>Market Demand</span><div class="rating-bar"><div style="width:80%"></div></div><span>8.0</span></div>
+          </div>
+          <div class="idea-meta">
+            <span>👁️ 1,120 views</span>
+            <span>💬 38 comments</span>
+            <span>👥 4 team members</span>
+          </div>
+          <div class="actions">
+            <button class="vote-btn upvote" onclick="handleVote('microlend','up',this.querySelector('span'))">👍 <span>167</span></button>
+            <button class="vote-btn downvote" onclick="handleVote('microlend','down',this.querySelector('span'))">👎 <span>22</span></button>
+            <a href="#" class="btn btn-ghost" style="font-size:0.82rem;padding:8px 14px">View Details</a>
+            <button class="bookmark-btn" onclick="toggleBookmark('microlend',this)">🔖</button>
+          </div>
+        </div>
+
+        <!-- Idea Card 5 -->
+        <div class="idea-card-full animate-on-scroll delay-1" data-category="Environment">
+          <div class="idea-header">
+            <div class="idea-badge" style="background:rgba(16,185,129,0.2);color:#34d399">GreenTech</div>
+            <div class="idea-score-badge">76/100</div>
+          </div>
+          <h3 class="idea-title">EcoRide</h3>
+          <p class="idea-desc">Community-powered EV ride-sharing network focusing on last-mile connectivity in urban areas, with gamification for eco-friendly rides.</p>
+          <div class="idea-ratings">
+            <div class="rating-row"><span>Innovation</span><div class="rating-bar"><div style="width:80%"></div></div><span>8.0</span></div>
+            <div class="rating-row"><span>Feasibility</span><div class="rating-bar"><div style="width:72%"></div></div><span>7.2</span></div>
+            <div class="rating-row"><span>Market Demand</span><div class="rating-bar"><div style="width:78%"></div></div><span>7.8</span></div>
+          </div>
+          <div class="idea-meta">
+            <span>👁️ 980 views</span>
+            <span>💬 31 comments</span>
+            <span>👥 5 team members</span>
+          </div>
+          <div class="actions">
+            <button class="vote-btn upvote" onclick="handleVote('ecoride','up',this.querySelector('span'))">👍 <span>143</span></button>
+            <button class="vote-btn downvote" onclick="handleVote('ecoride','down',this.querySelector('span'))">👎 <span>16</span></button>
+            <a href="#" class="btn btn-ghost" style="font-size:0.82rem;padding:8px 14px">View Details</a>
+            <button class="bookmark-btn" onclick="toggleBookmark('ecoride',this)">🔖</button>
+          </div>
+        </div>
+
+        <!-- Idea Card 6 -->
+        <div class="idea-card-full animate-on-scroll delay-2" data-category="E-Commerce">
+          <div class="idea-header">
+            <div class="idea-badge" style="background:rgba(249,115,22,0.2);color:#fb923c">E-Commerce</div>
+            <div class="idea-score-badge">71/100</div>
+          </div>
+          <h3 class="idea-title">VillageCart</h3>
+          <p class="idea-desc">Hyperlocal e-commerce platform connecting rural artisans and farmers directly to urban consumers, eliminating middlemen and ensuring fair pricing.</p>
+          <div class="idea-ratings">
+            <div class="rating-row"><span>Innovation</span><div class="rating-bar"><div style="width:75%"></div></div><span>7.5</span></div>
+            <div class="rating-row"><span>Feasibility</span><div class="rating-bar"><div style="width:68%"></div></div><span>6.8</span></div>
+            <div class="rating-row"><span>Market Demand</span><div class="rating-bar"><div style="width:74%"></div></div><span>7.4</span></div>
+          </div>
+          <div class="idea-meta">
+            <span>👁️ 840 views</span>
+            <span>💬 28 comments</span>
+            <span>👥 3 team members</span>
+          </div>
+          <div class="actions">
+            <button class="vote-btn upvote" onclick="handleVote('villagecart','up',this.querySelector('span'))">👍 <span>118</span></button>
+            <button class="vote-btn downvote" onclick="handleVote('villagecart','down',this.querySelector('span'))">👎 <span>21</span></button>
+            <a href="#" class="btn btn-ghost" style="font-size:0.82rem;padding:8px 14px">View Details</a>
+            <button class="bookmark-btn" onclick="toggleBookmark('villagecart',this)">🔖</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Load More -->
+      <div style="text-align:center;margin-top:48px">
+        <button class="btn btn-outline btn-lg" id="loadMoreBtn" onclick="loadMore()">
+          Load More Ideas ↓
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="justify-content:center">
+        <p>© 2026 IdeaForge – Startup Idea Validation Portal. Built with ❤️ for aspiring entrepreneurs.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    function loadMore() {
+      const btn = document.getElementById('loadMoreBtn');
+      btn.textContent = 'Loading...';
+      btn.disabled = true;
+      setTimeout(() => {
+        showToast('All ideas loaded! Stay tuned for more 🚀', 'info');
+        btn.textContent = '✅ All ideas loaded';
+      }, 1500);
+    }
+  </script>
+</body>
+</html>

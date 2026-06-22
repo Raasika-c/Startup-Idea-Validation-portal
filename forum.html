@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Community Forum – IdeaForge</title>
+  <meta name="description" content="Engage with other founders, developers, designers, and reviewers. Ask questions, share startup insights, and discuss startup validation methodologies."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+  <style>
+    /* Custom page additions */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 1001;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal.open {
+      display: flex;
+    }
+    .modal-content {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .modal-close:hover {
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Idea<span class="logo-accent">Forge</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+        <li><a href="submit.html" class="nav-link">Submit Idea</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="forum.html" class="nav-link active">Forum</a></li>
+        <li><a href="team.html" class="nav-link">Team Hub</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Forum Layout -->
+  <div class="forum-layout">
+    <!-- Main Discussions Area -->
+    <main>
+      <div class="forum-header">
+        <div>
+          <div class="section-badge">🗣️ Community Forum</div>
+          <h2 style="margin-top:8px">Startup Discussions</h2>
+        </div>
+        <button class="btn btn-primary" onclick="openNewPostModal()">+ Start Discussion</button>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="search-bar-wrapper" style="margin: 0 0 24px 0; max-width: 100%;">
+        <input type="text" class="search-input" placeholder="🔍 Search forum topics, answers, or tags..." id="forumSearch"/>
+      </div>
+
+      <!-- Discussions List -->
+      <div id="postsList">
+        <!-- Post 1 -->
+        <div class="post-card" data-category="Product Development">
+          <div class="vote-column">
+            <button class="vote-arrow up" onclick="votePost(this, 1)">▲</button>
+            <span class="vote-count">42</span>
+            <button class="vote-arrow down" onclick="votePost(this, -1)">▼</button>
+          </div>
+          <div class="post-content">
+            <h3 class="post-title" onclick="showToast('Loading thread details...','info')">How do you validate B2B SaaS ideas without a finished product?</h3>
+            <p class="post-excerpt">We are building an AI-based invoice parsing software. Should we write code first, or should we create a Figma prototype and show it to CFOs/finance managers? What validation score weight should we put on landing page signups?</p>
+            <div class="post-meta">
+              <span class="post-tag">Product Development</span>
+              <span class="author"><div class="avatar-sm"></div> by Aarav K.</span>
+              <span>• 3 hours ago</span>
+              <span>• 💬 14 comments</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post 2 -->
+        <div class="post-card" data-category="Funding">
+          <div class="vote-column">
+            <button class="vote-arrow up" onclick="votePost(this, 1)">▲</button>
+            <span class="vote-count">29</span>
+            <button class="vote-arrow down" onclick="votePost(this, -1)">▼</button>
+          </div>
+          <div class="post-content">
+            <h3 class="post-title" onclick="showToast('Loading thread details...','info')">Bootstrapping vs Angel Investment: When is the right time to raise?</h3>
+            <p class="post-excerpt">I see many student startups running after VC funding from Day 1. In my experience, building a solid validation score above 80 on IdeaForge and scaling using bootlegged revenue is much safer before pitching to angels.</p>
+            <div class="post-meta">
+              <span class="post-tag">Funding</span>
+              <span class="author"><div class="avatar-sm" style="background:var(--accent)"></div> by Priya M.</span>
+              <span>• 6 hours ago</span>
+              <span>• 💬 9 comments</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post 3 -->
+        <div class="post-card" data-category="Marketing">
+          <div class="vote-column">
+            <button class="vote-arrow up" onclick="votePost(this, 1)">▲</button>
+            <span class="vote-count">18</span>
+            <button class="vote-arrow down" onclick="votePost(this, -1)">▼</button>
+          </div>
+          <div class="post-content">
+            <h3 class="post-title" onclick="showToast('Loading thread details...','info')">Growth hacking channels for EdTech startups with ₹0 marketing budget</h3>
+            <p class="post-excerpt">What are the best community-driven channels to find our first 100 early testers? We tried posting on LinkedIn and student groups, but get low conversion rates. Any ideas on using Telegram channels or Discord servers?</p>
+            <div class="post-meta">
+              <span class="post-tag">Marketing</span>
+              <span class="author"><div class="avatar-sm" style="background:var(--accent-2)"></div> by Kabir S.</span>
+              <span>• 1 day ago</span>
+              <span>• 💬 23 comments</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post 4 -->
+        <div class="post-card" data-category="Technology">
+          <div class="vote-column">
+            <button class="vote-arrow up" onclick="votePost(this, 1)">▲</button>
+            <span class="vote-count">15</span>
+            <button class="vote-arrow down" onclick="votePost(this, -1)">▼</button>
+          </div>
+          <div class="post-content">
+            <h3 class="post-title" onclick="showToast('Loading thread details...','info')">Choosing tech stack: Next.js + Django vs MERN for rapid prototyping</h3>
+            <p class="post-excerpt">I am a solo founder planning to submit an idea. I am familiar with React but not Node.js, whereas I know Python well. Is Django REST Framework too heavy for building a quick validator prototype? Need some guidance.</p>
+            <div class="post-meta">
+              <span class="post-tag">Technology</span>
+              <span class="author"><div class="avatar-sm" style="background:var(--secondary)"></div> by Neha R.</span>
+              <span>• 2 days ago</span>
+              <span>• 💬 8 comments</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Sidebar Area -->
+    <aside>
+      <div class="forum-sidebar-card">
+        <h4>🏷️ Filter by Category</h4>
+        <div class="topic-list">
+          <div class="topic-item">
+            <a href="#" onclick="filterForum('all')">All Categories</a>
+          </div>
+          <div class="topic-item">
+            <a href="#" onclick="filterForum('Product Development')">Product Development</a>
+            <span class="topic-count">14</span>
+          </div>
+          <div class="topic-item">
+            <a href="#" onclick="filterForum('Marketing')">Marketing & Sales</a>
+            <span class="topic-count">23</span>
+          </div>
+          <div class="topic-item">
+            <a href="#" onclick="filterForum('Funding')">Funding & Pitching</a>
+            <span class="topic-count">9</span>
+          </div>
+          <div class="topic-item">
+            <a href="#" onclick="filterForum('Technology')">Technology & Code</a>
+            <span class="topic-count">8</span>
+          </div>
+          <div class="topic-item">
+            <a href="#" onclick="filterForum('Success Stories')">Startup Success Stories</a>
+            <span class="topic-count">5</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="forum-sidebar-card">
+        <h4>🔥 Popular Tags</h4>
+        <div class="category-chips" style="gap: 6px;">
+          <span class="category-chip selected" style="padding: 4px 10px; font-size: 0.75rem;">#Validation</span>
+          <span class="category-chip" style="padding: 4px 10px; font-size: 0.75rem;">#SaaS</span>
+          <span class="category-chip" style="padding: 4px 10px; font-size: 0.75rem;">#Funding</span>
+          <span class="category-chip" style="padding: 4px 10px; font-size: 0.75rem;">#NextJS</span>
+          <span class="category-chip" style="padding: 4px 10px; font-size: 0.75rem;">#GrowthHacking</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Create Discussion Modal -->
+  <div class="modal" id="newPostModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeNewPostModal()">✕</button>
+      <h3 style="font-family:var(--font-main); font-weight:800; margin-bottom: 20px;">Start a New Discussion</h3>
+      <form id="newPostForm">
+        <div class="form-group">
+          <label for="postTitleInput">Title *</label>
+          <input type="text" id="postTitleInput" class="form-input" placeholder="e.g. How to set up landing page analytics?" required />
+        </div>
+        <div class="form-group">
+          <label for="postCatInput">Category *</label>
+          <select id="postCatInput" class="form-select" required>
+            <option value="" disabled selected>Select Category</option>
+            <option value="Product Development">Product Development</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Funding">Funding</option>
+            <option value="Technology">Technology</option>
+            <option value="Success Stories">Success Stories</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="postBodyInput">Body Content *</label>
+          <textarea id="postBodyInput" class="form-textarea" placeholder="Explain your question or sharing in detail..." required style="min-height: 120px;"></textarea>
+        </div>
+        <div style="display:flex; justify-content: flex-end; gap: 12px; margin-top:24px;">
+          <button type="button" class="btn btn-ghost" onclick="closeNewPostModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Post 🚀</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="justify-content:center">
+        <p>© 2026 IdeaForge – Startup Idea Validation Portal. Discussion Forum.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Open/Close Modal
+    function openNewPostModal() {
+      document.getElementById('newPostModal').classList.add('open');
+    }
+    function closeNewPostModal() {
+      document.getElementById('newPostModal').classList.remove('open');
+    }
+
+    // Upvote/Downvote thread logic
+    function votePost(btn, delta) {
+      const parent = btn.parentElement;
+      const countEl = parent.querySelector('.vote-count');
+      let count = parseInt(countEl.textContent);
+
+      if (btn.classList.contains('active')) {
+        btn.classList.remove('active');
+        count -= delta;
+        showToast('Vote cancelled', 'info');
+      } else {
+        // Remove active state from other sibling buttons
+        parent.querySelectorAll('.vote-arrow').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        count += delta;
+        showToast(delta > 0 ? 'Upvoted!' : 'Downvoted!', 'success');
+      }
+      countEl.textContent = count;
+    }
+
+    // Category Filter logic
+    function filterForum(category) {
+      const posts = document.querySelectorAll('.post-card');
+      posts.forEach(post => {
+        if (category === 'all') {
+          post.style.display = 'grid';
+        } else {
+          const postCat = post.getAttribute('data-category');
+          post.style.display = postCat === category ? 'grid' : 'none';
+        }
+      });
+      showToast(`Filtering discussions for: ${category}`, 'info');
+    }
+
+    // Form Submission
+    document.getElementById('newPostForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('postTitleInput').value;
+      const category = document.getElementById('postCatInput').value;
+      const body = document.getElementById('postBodyInput').value;
+
+      // Create new HTML card
+      const newCard = document.createElement('div');
+      newCard.className = 'post-card animate-on-scroll visible';
+      newCard.setAttribute('data-category', category);
+      newCard.innerHTML = `
+        <div class="vote-column">
+          <button class="vote-arrow up" onclick="votePost(this, 1)">▲</button>
+          <span class="vote-count">1</span>
+          <button class="vote-arrow down" onclick="votePost(this, -1)">▼</button>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title" onclick="showToast('Loading thread details...','info')">${title}</h3>
+          <p class="post-excerpt">${body}</p>
+          <div class="post-meta">
+            <span class="post-tag">${category}</span>
+            <span class="author"><div class="avatar-sm" style="background:var(--primary-dark)"></div> by You (Raasiqa)</span>
+            <span>• Just now</span>
+            <span>• 💬 0 comments</span>
+          </div>
+        </div>
+      `;
+
+      // Insert at the top of the list
+      const list = document.getElementById('postsList');
+      list.insertBefore(newCard, list.firstChild);
+
+      // Close modal and show toast
+      closeNewPostModal();
+      document.getElementById('newPostForm').reset();
+      showToast('🎉 Discussion started successfully!', 'success');
+    });
+
+    // Search bar functionality
+    document.getElementById('forumSearch').addEventListener('input', function() {
+      const query = this.value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.post-card');
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = !query || text.includes(query) ? 'grid' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

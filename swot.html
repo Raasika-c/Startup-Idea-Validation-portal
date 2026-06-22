@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SWOT Analysis – IdeaForge</title>
+  <meta name="description" content="Conduct a SWOT (Strengths, Weaknesses, Opportunities, Threats) analysis for your startup idea. Validate internal capabilities and external market dynamics."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+  <style>
+    .swot-input-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .swot-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .swot-input:focus {
+      border-color: var(--primary);
+    }
+    .swot-add-btn {
+      background: var(--bg-card-hover);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      transition: var(--transition);
+    }
+    .swot-add-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .swot-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+    }
+    .swot-list li:last-child {
+      border-bottom: none;
+    }
+    .swot-item-text {
+      flex: 1;
+      padding-right: 8px;
+    }
+    .swot-delete-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 2px 6px;
+      transition: var(--transition);
+    }
+    .swot-delete-btn:hover {
+      color: #ef4444;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-4"></div>
+  </div>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Idea<span class="logo-accent">Forge</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+        <li><a href="submit.html" class="nav-link">Submit Idea</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="forum.html" class="nav-link">Forum</a></li>
+        <li><a href="team.html" class="nav-link">Team Hub</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-ghost" style="font-size:0.82rem;padding:8px 14px">← Back to Dashboard</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="container" style="padding-top: 120px; padding-bottom: 60px;">
+    <div class="section-header" style="text-align: center; margin-bottom: 40px;">
+      <div class="section-badge">⚖️ Business Tools</div>
+      <h1 class="section-title" style="margin-top:8px">SWOT <span class="gradient-text">Analysis</span></h1>
+      <p style="color:var(--text-secondary); max-width: 580px; margin: 8px auto 0;">
+        Analyze the internal Strengths & Weaknesses and external Opportunities & Threats of your venture to make data-driven strategic planning decisions.
+      </p>
+    </div>
+
+    <!-- Startup Selector -->
+    <div style="max-width: 400px; margin: 0 auto 32px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 12px;">
+      <label for="startupSelect" style="font-size: 0.9rem; font-weight: 600; color: var(--text-secondary);">Select Idea:</label>
+      <select id="startupSelect" class="sort-select" style="margin: 0; padding: 10px 16px;" onchange="loadSWOT()">
+        <option value="edupath">EduPath AI (EdTech)</option>
+        <option value="healthbridge">HealthBridge (Healthcare)</option>
+        <option value="agritech">AgriTech AI (Agriculture)</option>
+        <option value="ecoride">EcoRide (Environment)</option>
+      </select>
+    </div>
+
+    <!-- SWOT Grid -->
+    <div class="swot-grid">
+      <!-- Strengths -->
+      <div class="swot-quad strengths animate-on-scroll">
+        <h3><span>💪</span> Strengths (Internal)</h3>
+        <ul class="swot-list" id="strengthsList">
+          <!-- Items filled dynamically -->
+        </ul>
+        <div class="swot-input-group">
+          <input type="text" id="strengthInput" class="swot-input" placeholder="Add strength..." onkeydown="handleKeyDown(event, 'strength')" />
+          <button class="swot-add-btn" onclick="addItem('strength')">+</button>
+        </div>
+      </div>
+
+      <!-- Weaknesses -->
+      <div class="swot-quad weaknesses animate-on-scroll">
+        <h3><span>⚠️</span> Weaknesses (Internal)</h3>
+        <ul class="swot-list" id="weaknessesList">
+          <!-- Items filled dynamically -->
+        </ul>
+        <div class="swot-input-group">
+          <input type="text" id="weaknessInput" class="swot-input" placeholder="Add weakness..." onkeydown="handleKeyDown(event, 'weakness')" />
+          <button class="swot-add-btn" onclick="addItem('weakness')">+</button>
+        </div>
+      </div>
+
+      <!-- Opportunities -->
+      <div class="swot-quad opportunities animate-on-scroll">
+        <h3><span>⚡</span> Opportunities (External)</h3>
+        <ul class="swot-list" id="opportunitiesList">
+          <!-- Items filled dynamically -->
+        </ul>
+        <div class="swot-input-group">
+          <input type="text" id="opportunityInput" class="swot-input" placeholder="Add opportunity..." onkeydown="handleKeyDown(event, 'opportunity')" />
+          <button class="swot-add-btn" onclick="addItem('opportunity')">+</button>
+        </div>
+      </div>
+
+      <!-- Threats -->
+      <div class="swot-quad threats animate-on-scroll">
+        <h3><span>🔥</span> Threats (External)</h3>
+        <ul class="swot-list" id="threatsList">
+          <!-- Items filled dynamically -->
+        </ul>
+        <div class="swot-input-group">
+          <input type="text" id="threatInput" class="swot-input" placeholder="Add threat..." onkeydown="handleKeyDown(event, 'threat')" />
+          <button class="swot-add-btn" onclick="addItem('threat')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px;">
+      <button class="btn btn-outline" onclick="exportSWOT()">📥 Download SWOT Report (PDF)</button>
+      <button class="btn btn-primary" style="margin-left:12px" onclick="saveToCloud()">💾 Save Analysis</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="justify-content:center">
+        <p>© 2026 IdeaForge – Startup Idea Validation Portal. SWOT Analysis Builder.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Initial SWOT template data
+    const defaultSWOT = {
+      edupath: {
+        strength: [
+          "Proprietary AI adaptive learning pathways",
+          "Low execution costs via serverless infrastructure",
+          "High team validation (12 members express interest)"
+        ],
+        weakness: [
+          "High initial student onboarding friction",
+          "Requires extensive curriculum partnerships",
+          "Dependency on AI response latency"
+        ],
+        opportunity: [
+          "Growing adoption of remote/personalized learning",
+          "Potential integration into regional schools",
+          "B2B SaaS licensing for coaching institutes"
+        ],
+        threat: [
+          "Fierce competition from legacy EdTech giants (BYJU'S/Udemy)",
+          "Rapid changes in foundation AI models",
+          "Stricter data privacy laws regarding minors' educational records"
+        ]
+      },
+      healthbridge: {
+        strength: [
+          "Offline-first sync capability for rural networks",
+          "Support for multiple local Indian languages",
+          "Endorsed by local Tier-3 doctors"
+        ],
+        weakness: [
+          "High customer acquisition cost in remote areas",
+          "Requires internet access points or community agents",
+          "Low digital literacy among rural senior citizens"
+        ],
+        opportunity: [
+          "CSR funding partnerships with large corporate hospitals",
+          "Government subsidies for digital rural health",
+          "Expanding to pharmacy delivery partnerships"
+        ],
+        threat: [
+          "Unstable rural telecom networks",
+          "Complex telemedicine regulations in India",
+          "Trust deficit compared to physical consultations"
+        ]
+      },
+      agritech: {
+        strength: [
+          "IoT sensor accuracy validated under research conditions",
+          "Immediate value proposition: disease warning save crops",
+          "Low sensor production cost"
+        ],
+        weakness: [
+          "Hardware maintenance requirements in outdoor fields",
+          "High startup investment for small farmers",
+          "Slow sales cycle matching agricultural crop seasons"
+        ],
+        opportunity: [
+          "Subsidies from central agriculture ministries",
+          "Data monetization of crop yield patterns to crop insurers",
+          "Integration with smart irrigation systems"
+        ],
+        threat: [
+          "Unpredictable extreme weather damages sensors",
+          "Hardware component shortages in global supply chain",
+          "Vulnerability of sensors to field theft or pests"
+        ]
+      },
+      ecoride: {
+        strength: [
+          "Built-in gamified token model for eco-rides",
+          "Partnership agreements with localized EV providers",
+          "Strong validation rating on demand"
+        ],
+        weakness: [
+          "Vast capital required to scale EV density",
+          "Battery charging infrastructure constraints",
+          "Lower validation score (54/100) due to feasibility queries"
+        ],
+        opportunity: [
+          "Municipal congestion taxes in Tier-1 cities",
+          "Carbon credit accounting software integrations",
+          "Corporate B2B green commute partnerships"
+        ],
+        threat: [
+          "Aggressive price wars by Uber/Ola",
+          "Strict regulations on passenger ride-sharing",
+          "Rapid battery degradation rates"
+        ]
+      }
+    };
+
+    // Load SWOT data from localStorage or default
+    function getSWOTData() {
+      let data = localStorage.getItem('ideaSWOT');
+      if (!data) {
+        localStorage.setItem('ideaSWOT', JSON.stringify(defaultSWOT));
+        return defaultSWOT;
+      }
+      return JSON.parse(data);
+    }
+
+    // Save SWOT data to localStorage
+    function saveSWOTData(data) {
+      localStorage.setItem('ideaSWOT', JSON.stringify(data));
+    }
+
+    // Render lists on the UI
+    function renderSWOT(startupKey) {
+      const swotData = getSWOTData();
+      const current = swotData[startupKey] || { strength: [], weakness: [], opportunity: [], threat: [] };
+
+      const types = ['strength', 'weakness', 'opportunity', 'threat'];
+      types.forEach(type => {
+        const listEl = document.getElementById(`${type}sList`);
+        listEl.innerHTML = '';
+        const items = current[type] || [];
+        
+        items.forEach((item, index) => {
+          const li = document.createElement('li');
+          li.innerHTML = `
+            <span class="swot-item-text">${item}</span>
+            <button class="swot-delete-btn" onclick="deleteItem('${type}', ${index})">✕</button>
+          `;
+          listEl.appendChild(li);
+        });
+      });
+    }
+
+    // Load active startup SWOT
+    function loadSWOT() {
+      const selector = document.getElementById('startupSelect');
+      renderSWOT(selector.value);
+    }
+
+    // Handle Enter Key on Inputs
+    function handleKeyDown(e, type) {
+      if (e.key === 'Enter') {
+        addItem(type);
+      }
+    }
+
+    // Add item to SWOT category
+    function addItem(type) {
+      const inputEl = document.getElementById(`${type}Input`);
+      const val = inputEl.value.trim();
+      if (!val) return;
+
+      const selector = document.getElementById('startupSelect');
+      const startupKey = selector.value;
+
+      const swotData = getSWOTData();
+      if (!swotData[startupKey]) {
+        swotData[startupKey] = { strength: [], weakness: [], opportunity: [], threat: [] };
+      }
+      if (!swotData[startupKey][type]) {
+        swotData[startupKey][type] = [];
+      }
+
+      swotData[startupKey][type].push(val);
+      saveSWOTData(swotData);
+      inputEl.value = '';
+      renderSWOT(startupKey);
+      showToast(`Added to SWOT Analysis!`, 'success');
+    }
+
+    // Delete item from SWOT category
+    function deleteItem(type, index) {
+      const selector = document.getElementById('startupSelect');
+      const startupKey = selector.value;
+
+      const swotData = getSWOTData();
+      if (swotData[startupKey] && swotData[startupKey][type]) {
+        swotData[startupKey][type].splice(index, 1);
+        saveSWOTData(swotData);
+        renderSWOT(startupKey);
+        showToast(`Item removed`, 'info');
+      }
+    }
+
+    // Dummy functions
+    function exportSWOT() {
+      showToast('Generating PDF Report... Downloading in progress 📥', 'info');
+      setTimeout(() => {
+        showToast('SWOT Report downloaded successfully!', 'success');
+      }, 1500);
+    }
+
+    function saveToCloud() {
+      showToast('Saving changes to database cloud storage...', 'info');
+      setTimeout(() => {
+        showToast('SWOT Analysis saved successfully!', 'success');
+      }, 1200);
+    }
+
+    // Initial load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSWOT();
+    });
+  </script>
+</body>
+</html>

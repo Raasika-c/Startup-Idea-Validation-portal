@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register – IdeaForge</title>
+  <meta name="description" content="Join the IdeaForge community. Create your free account to submit startup ideas, validate concepts, and collaborate with innovators."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+</head>
+<body>
+  <div class="bg-orbs"><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="auth-page">
+    <div class="auth-card" style="max-width:520px">
+      <div class="auth-header">
+        <div class="logo">
+          <a href="index.html" class="nav-logo" style="font-size:1.6rem">
+            <span class="logo-icon">⚡</span>
+            <span class="logo-text">Idea<span class="logo-accent">Forge</span></span>
+          </a>
+        </div>
+        <h1>Join IdeaForge</h1>
+        <p>Start validating your startup ideas for free today</p>
+      </div>
+
+      <!-- Role Selection -->
+      <div style="margin-bottom:24px">
+        <div style="font-size:0.88rem;font-weight:600;color:var(--text-primary);margin-bottom:12px">I want to join as:</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+          <button class="role-select-btn active" data-role="founder" onclick="selectRole(this,'founder')"
+            style="padding:14px 8px;border-radius:var(--radius-md);border:1px solid rgba(99,102,241,0.5);background:rgba(99,102,241,0.15);color:var(--primary-light);cursor:pointer;font-family:var(--font-main);font-weight:700;font-size:0.82rem;transition:all 0.3s;display:flex;flex-direction:column;align-items:center;gap:6px">
+            <span style="font-size:1.5rem">🚀</span> Founder
+          </button>
+          <button class="role-select-btn" data-role="reviewer" onclick="selectRole(this,'reviewer')"
+            style="padding:14px 8px;border-radius:var(--radius-md);border:1px solid var(--border);background:transparent;color:var(--text-secondary);cursor:pointer;font-family:var(--font-main);font-weight:700;font-size:0.82rem;transition:all 0.3s;display:flex;flex-direction:column;align-items:center;gap:6px">
+            <span style="font-size:1.5rem">🔍</span> Reviewer
+          </button>
+          <button class="role-select-btn" data-role="collaborator" onclick="selectRole(this,'collaborator')"
+            style="padding:14px 8px;border-radius:var(--radius-md);border:1px solid var(--border);background:transparent;color:var(--text-secondary);cursor:pointer;font-family:var(--font-main);font-weight:700;font-size:0.82rem;transition:all 0.3s;display:flex;flex-direction:column;align-items:center;gap:6px">
+            <span style="font-size:1.5rem">🤝</span> Collaborator
+          </button>
+        </div>
+        <input type="hidden" id="selectedRole" name="role" value="founder"/>
+      </div>
+
+      <form id="registerForm" action="#" method="POST">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+          <div class="form-group" style="margin-bottom:0">
+            <label for="firstName" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;color:var(--text-primary)">First Name</label>
+            <input type="text" id="firstName" name="first_name" class="form-input" placeholder="Raasiqa" required/>
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label for="lastName" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;color:var(--text-primary)">Last Name</label>
+            <input type="text" id="lastName" name="last_name" class="form-input" placeholder="M." required/>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:16px">
+          <label for="regEmail" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;color:var(--text-primary)">Email Address</label>
+          <input type="email" id="regEmail" name="email" class="form-input" placeholder="your@email.com" required/>
+        </div>
+
+        <div class="form-group" style="margin-bottom:16px">
+          <label for="regPassword" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;color:var(--text-primary)">Password</label>
+          <div class="input-wrapper" style="position:relative">
+            <input type="password" id="regPassword" name="password" class="form-input" placeholder="Min. 8 characters" required minlength="8" style="padding-right:48px"/>
+            <button type="button" class="password-toggle" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1rem">👁️</button>
+          </div>
+          <!-- Password Strength -->
+          <div id="passwordStrength" style="margin-top:8px;height:4px;background:var(--border);border-radius:4px;overflow:hidden">
+            <div id="strengthBar" style="height:100%;width:0;transition:all 0.3s ease;border-radius:4px"></div>
+          </div>
+          <div id="strengthLabel" style="font-size:0.75rem;color:var(--text-muted);margin-top:4px"></div>
+        </div>
+
+        <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:24px;font-size:0.85rem;color:var(--text-secondary)">
+          <input type="checkbox" id="agreeTerms" required style="margin-top:2px;accent-color:var(--primary);width:16px;height:16px"/>
+          <label for="agreeTerms">I agree to the <a href="#" style="color:var(--primary-light)">Terms of Service</a>, <a href="#" style="color:var(--primary-light)">Privacy Policy</a>, and <a href="#" style="color:var(--primary-light)">Community Guidelines</a>.</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;font-size:1rem" id="registerBtn">
+          🚀 Create Free Account
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already a member? <a href="login.html">Sign in here</a>
+      </div>
+
+      <div style="display:flex;justify-content:center;gap:24px;margin-top:20px;font-size:0.78rem;color:var(--text-muted)">
+        <span>✅ Free forever</span>
+        <span>✅ No credit card</span>
+        <span>✅ Cancel anytime</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    function selectRole(btn, role) {
+      document.querySelectorAll('.role-select-btn').forEach(b => {
+        b.style.borderColor = 'var(--border)';
+        b.style.background = 'transparent';
+        b.style.color = 'var(--text-secondary)';
+      });
+      btn.style.borderColor = 'rgba(99,102,241,0.5)';
+      btn.style.background = 'rgba(99,102,241,0.15)';
+      btn.style.color = 'var(--primary-light)';
+      document.getElementById('selectedRole').value = role;
+    }
+
+    // Auto-select role from URL parameter
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const role = urlParams.get('role');
+      if (role) {
+        const btn = document.querySelector(`.role-select-btn[data-role="${role}"]`);
+        if (btn) {
+          selectRole(btn, role);
+        }
+      }
+    });
+
+    // Password strength meter
+    document.getElementById('regPassword').addEventListener('input', function() {
+      const val = this.value;
+      const bar = document.getElementById('strengthBar');
+      const label = document.getElementById('strengthLabel');
+      let strength = 0;
+      if (val.length >= 8) strength++;
+      if (/[A-Z]/.test(val)) strength++;
+      if (/[0-9]/.test(val)) strength++;
+      if (/[^A-Za-z0-9]/.test(val)) strength++;
+
+      const colors = ['#ef4444','#f97316','#eab308','#10b981'];
+      const labels = ['Weak','Fair','Good','Strong 💪'];
+      const widths = ['25%','50%','75%','100%'];
+
+      if (val.length > 0) {
+        bar.style.width = widths[strength - 1] || '10%';
+        bar.style.background = colors[strength - 1] || '#ef4444';
+        label.textContent = strength > 0 ? labels[strength - 1] : '';
+        label.style.color = colors[strength - 1] || 'var(--text-muted)';
+      } else {
+        bar.style.width = '0';
+        label.textContent = '';
+      }
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('registerBtn');
+      btn.textContent = '⏳ Creating account...';
+      btn.disabled = true;
+
+      // Save user first name in localStorage
+      const firstName = document.getElementById('firstName').value;
+      localStorage.setItem('currentUser', firstName);
+
+      setTimeout(() => {
+        showToast('🎉 Account created! Welcome to IdeaForge!', 'success');
+        setTimeout(() => window.location.href = 'dashboard.html', 1500);
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
